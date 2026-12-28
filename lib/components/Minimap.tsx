@@ -44,13 +44,13 @@ const Minimap = memo(({
     }
   })()
 
-  // Keep content style memoized (static scaling)
-  const minimapContentStyle = useMemo(() => (!viewportRef.current) ? {} : {
+  // Don't memoize this - it reads the viewport size, which can change without the scale changing
+  const minimapContentStyle = (!viewportRef.current) ? {} : {
     transformOrigin: '0% 0%',
     transform: `scale(${minimapSize.scale})`,
     width: `${viewportRef.current.offsetWidth}px`,
     height: `${viewportRef.current.offsetHeight}px`,
-  }, [minimapSize.scale])
+  }
 
   return (
     <div className={styles['viewer-minimap']} ref={minimapRef} style={minimapStyle}>
