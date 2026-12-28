@@ -9,6 +9,6 @@ interface MinimapProps {
     };
     viewportRef: React.RefObject<HTMLDivElement | null>;
 }
-declare const Minimap: import('react').MemoExoticComponent<({ minimapContent, minimapRef, minimapVisible, minimapSize, viewportRef }: MinimapProps) => import("react").JSX.Element>;
+declare const Minimap: import('react').MemoExoticComponent<({ minimapContent, minimapRef, minimapVisible, minimapSize, viewportRef }: MinimapProps) => import('react').JSX.Element>;
 export { Minimap };
 //# sourceMappingURL=Minimap.d.ts.map
