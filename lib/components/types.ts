@@ -93,8 +93,10 @@ export interface Bounds {
   bottom: number
 }
 
-// Partial<> makes everything optional
-export type SettingsPartial = Partial<Settings>
+// Makes every setting optional, including the nested ones
+export type SettingsPartial = {
+  [K in keyof Settings]?: Settings[K] extends object ? Partial<Settings[K]> : Settings[K]
+}
 
 // Settings
 export interface Settings {

@@ -1,9 +1,29 @@
 import { useState, useEffect, useMemo } from 'react'
-import merge from 'lodash/merge'
 
-import { ViewerProviderProps } from './types'
+import { Settings, SettingsPartial, ViewerProviderProps } from './types'
 import { defaultSettings, defaultCrop } from './ViewerDefaults'
 import { ViewerContext } from './ViewerContext'
+
+// Returns a new object, ignoring overrides that are explicitly undefined
+const withDefaults = <T extends object>(defaults: T, overrides?: Partial<T>): T => {
+  const result = { ...defaults }
+  for (const key in overrides) {
+    const value = overrides[key]
+    if (value !== undefined) result[key] = value as T[typeof key]
+  }
+  return result
+}
+
+const mergeSettings = (settings: SettingsPartial): Settings => ({
+  pan: withDefaults(defaultSettings.pan, settings.pan),
+  zoom: withDefaults(defaultSettings.zoom, settings.zoom),
+  resetView: withDefaults(defaultSettings.resetView, settings.resetView),
+  centerView: withDefaults(defaultSettings.centerView, settings.centerView),
+  minimap: withDefaults(defaultSettings.minimap, settings.minimap),
+  spring: withDefaults(defaultSettings.spring, settings.spring),
+  guides: withDefaults(defaultSettings.guides, settings.guides),
+  fillHeight: settings.fillHeight ?? defaultSettings.fillHeight,
+})
 
 const ViewerProvider = ({
   children,
@@ -11,7 +31,7 @@ const ViewerProvider = ({
 }: ViewerProviderProps) => {
   const viewerSettings = useMemo(() => {
     // console.log('Merging settings', settings)
-    return merge({ ...defaultSettings }, settings)
+    return mergeSettings(settings)
   }, [settings])
 
   const [crop, setCrop] = useState(defaultCrop)

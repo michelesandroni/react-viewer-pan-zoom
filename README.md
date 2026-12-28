@@ -8,10 +8,10 @@
 
 ## Features
 
-* 💡 Designed to pan and zoom `<svg>` elements via `react-inlinesvg`, `<img>`, `<svg>`, `<canvas>` and other html elements.
-* 🧭 Supports minimap, spring animation, rubberband, responsive design, etc.
-* 🛠️ Written in Typescript. Built on top of [use-gesture](https://github.com/pmndrs/use-gesture) and CSS transitions.
-* 🚀 Using fast build tools (Vite / Rollup).
+* Designed to pan and zoom `<svg>` elements via `react-inlinesvg`, `<img>`, `<svg>`, `<canvas>` and other html elements.
+* Supports minimap, spring animation, rubberband, responsive design, etc.
+* Written in Typescript. Built on top of [use-gesture](https://github.com/pmndrs/use-gesture) and CSS transitions.
+* Using fast build tools (Vite / Rollup).
 
 ## Installation
 
@@ -36,7 +36,7 @@ html, html body, #root { height: 100%; margin: 0; padding: 0; }
 
 ## Getting Started
 
-⚡️ Jump Start
+### Jump Start
 
 ```jsx
 import { useContext } from 'react'
