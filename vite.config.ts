@@ -11,6 +11,9 @@ export default defineConfig({
   ],
   build: {
     emptyOutDir: true,
+    // Browsers supported by the published package (the defaults of Vite 5).
+    // Set explicitly because Vite's own default moves with each major version.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     lib: {
       entry: './lib/index.ts',
       name: 'ReactViewerPanZoom',
